@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stella — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial;color:#e6eef8;background:linear-gradient(180deg,#071029 0%, #071b2d 100%);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--max-width);margin:0 auto;padding:2rem}
+
+    /* Header / Nav */
+    header{position:sticky;top:0;background:transparent;padding:1rem 0;z-index:40}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:700;font-size:1.2rem;color:var(--accent)}
+    nav ul{display:flex;gap:1.25rem;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{color:var(--muted);font-weight:500}
+    .cta-btn{background:var(--accent);color:white;padding:.55rem .9rem;border-radius:8px;font-weight:600;border:none;cursor:pointer}
+
+    /* Mobile nav */
+    .burger{display:none;background:transparent;border:0;color:var(--muted);font-size:1.6rem}
+    @media (max-width:900px){
+      nav ul{position:fixed;right:0;top:0;height:100vh;width:75%;max-width:320px;background:linear-gradient(180deg, rgba(11,17,32,0.98), rgba(7,12,22,0.98));flex-direction:column;padding:4rem 1.25rem;transform:translateX(100%);transition:transform .28s ease}
+      nav ul.show{transform:translateX(0)}
+      .burger{display:block}
+      .container{padding:1rem}
+    }
+
+    /* Hero */
+    .hero{display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:3rem 0}
+    .hero-left{flex:1}
+    .greeting{color:var(--muted);font-weight:500}
+    h1{margin:.4rem 0 1rem;font-size:2.1rem;line-height:1.05}
+    .role{color:var(--muted);margin-bottom:1.25rem}
+    .hero-actions{display:flex;gap:1rem;align-items:center}
+    .contact-btn{background:transparent;border:2px solid var(--accent);color:var(--accent);padding:.6rem 1rem;border-radius:8px;font-weight:600;cursor:pointer}
+    .hero-right{flex:1;display:flex;justify-content:flex-end}
+    .profile-card{width:320px;max-width:45vw;background:var(--glass);padding:1rem;border-radius:12px;display:flex;align-items:center;justify-content:center}
+
+    /* About */
+    .about{display:flex;gap:2rem;align-items:center;padding:3rem 0}
+    .about-img{flex:1}
+    .about-txt{flex:1;color:var(--muted)}
+
+    /* Skills */
+    .skills{display:flex;gap:2rem;align-items:center;padding:3rem 0}
+    .skills-left{flex:1}
+    .skills-right{flex:1;display:flex;align-items:center;justify-content:center}
+    .skill{margin-bottom:1rem}
+    .skill-row{display:flex;justify-content:space-between}
+    .progress{height:10px;background:rgba(255,255,255,0.06);border-radius:999px;margin-top:.5rem;overflow:hidden}
+    .progress > span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#4f46e5)}
+
+    /* Works */
+    .works-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:2rem 0}
+    .work-card{background:var(--card);padding:1rem;border-radius:10px;color:var(--muted)}
+
+    /* Contact */
+    .contact-section{padding:3rem 0;display:flex;justify-content:center}
+    .contact-form{width:100%;max-width:640px;background:rgba(255,255,255,0.03);padding:1.25rem;border-radius:12px}
+    .field{display:flex;flex-direction:column;margin-bottom:1rem}
+    label{font-size:.9rem;color:var(--muted);margin-bottom:.4rem}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:.75rem;border-radius:8px;color:#e6eef8}
+    textarea{min-height:130px;resize:vertical}
+    .send-btn{display:block;margin:0 auto;margin-top:.5rem;background:var(--accent);border:none;padding:.7rem 1.2rem;border-radius:8px;color:white;font-weight:600;cursor:pointer}
+
+    /* Footer */
+    footer{padding:2rem 0;color:var(--muted);text-align:center}
+
+    /* Responsive tweaks */
+    @media (max-width:900px){
+      .hero{flex-direction:column;align-items:flex-start}
+      .hero-right{width:100%;justify-content:flex-start}
+      .profile-card{max-width:100%}
+      .about,.skills{flex-direction:column}
+      .works-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:520px){
+      h1{font-size:1.6rem}
+      .works-grid{grid-template-columns:1fr}
+      nav a{font-size:.95rem}
+    }
+
+    /* minor helper */
+    .muted{color:var(--muted)}
+    .spaced{display:flex;justify-content:space-between;align-items:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Stella</div>
+      <button class="burger" aria-label="Menu" id="burger">☰</button>
+      <nav aria-label="Main navigation">
+        <ul id="navlist">
+          <li><a href="#home">Accueil</a></li>
+          <li><a href="#about">A propos</a></li>
+          <li><a href="#skills">Competence</a></li>
+          <li><a href="#works">Travaux</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <div class="greeting">Salut,</div>
+        <h1>Je suis <span style="color:var(--accent)">Stella</span><br><small class="muted">Developpeur Frontend</small></h1>
+        <p class="role muted">Je conçois des interfaces modernes, accessibles et responsives. J'aime transformer des idées en expériences web.</p>
+        <div class="hero-actions">
+          <button class="cta-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="profile-card">
+          <img src="profil.jpg" alt="Stella profile" style="border-radius:10px;max-width:280px">
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=def" alt="About image" style="border-radius:12px">
+      </div>
+      <div class="about-txt">
+        <h2>À propos</h2>
+        <p class="muted">Jeune etudiante en genie logiciel, motivé et polyvante,
+avec des experiences en informatique et en administration,
+capable de s'adapter rapidement, d'apprendre des nouvelles
+competences et de travailler en équipe pour atteindre des objectifs.</p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="skills">
+      <div class="skills-left">
+        <h2>Competences</h2>
+        <div class="skill">
+          <div class="skill-row"><div>HTML</div><div>90%</div></div>
+          <div class="progress" aria-hidden="true"><span style="width:90%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill-row"><div>CSS</div><div>85%</div></div>
+          <div class="progress" aria-hidden="true"><span style="width:85%"></span></div>
+        </div>
+        <div class="skill">
+          <div class="skill-row"><div>JavaScript</div><div>70%</div></div>
+          <div class="progress" aria-hidden="true"><span style="width:70%"></span></div>
+        </div>
+      </div>
+      <div class="skills-right">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=ghi" alt="Person working" style="border-radius:12px;max-width:360px">
+      </div>
+    </section>
+
+    <!-- WORKS -->
+    <section id="works">
+      <h2>Travaux</h2>
+      <div class="works-grid">
+        <div class="work-card"> 
+          <h3>Projet 1</h3>
+          <p class="muted">Landing page responsive réalisée en HTML/CSS.</p>
+        </div>
+        <div class="work-card"> 
+          <h3>Projet 2</h3>
+          <p class="muted">Application web avec JavaScript et animations.</p>
+        </div>
+        <div class="work-card"> 
+          <h3>Projet 3</h3>
+          <p class="muted">Site e-commerce mockup avec interactions UI.</p>
+        </div>
+        <div class="work-card"> 
+          <h3>Projet 4</h3>
+          <p class="muted">Dashboard admin en HTML/CSS.</p>
+        </div>
+        <div class="work-card"> 
+          <h3>Projet 5</h3>
+          <p class="muted">Prototype interactif (Figma).</p>
+        </div>
+        <div class="work-card"> 
+          <h3>Projet 6</h3>
+          <p class="muted">Widget réutilisable en JS.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Message envoyé — implémentez la logique backend pour l\'envoi.');">
+        <h2>Contact</h2>
+        <div class="field">
+          <label for="name">Nom</label>
+          <input id="name" name="name" type="text" placeholder="Votre nom" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="votre@email.com" required>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Votre message"></textarea>
+        </div>
+        <button class="send-btn" type="submit">Envoyer</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>© <span id="year"></span> Stella — Développeur Frontend</small>
+    </div>
+  </footer>
+
+  <script>
+    // dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile nav toggle
+    const burger = document.getElementById('burger');
+    const navlist = document.getElementById('navlist');
+    burger.addEventListener('click', ()=> navlist.classList.toggle('show'));
+
+    // close nav when clicking a link
+    document.querySelectorAll('#navlist a').forEach(a=> a.addEventListener('click', ()=> navlist.classList.remove('show')));
+  </script>
+</body>
+</html>
